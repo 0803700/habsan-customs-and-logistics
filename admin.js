@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id), cfg=window.HABSAN_SUPABASE;
 if(!cfg||!window.supabase){alert('Habsan database configuration is missing.');return}
 const db=window.supabase.createClient(cfg.url,cfg.publishableKey);
-const state={user:null,profile:null,customers:[],shipments:[],enquiries:[],quotes:[],current:null};
+const state={user:null,profile:null,customers:[],shipments:[],enquiries:[],quotes:[],documents:[],current:null};
 const money=n=>'₦'+Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
 const date=v=>v?new Date(v).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3000)}
@@ -32,23 +32,33 @@ function render(){
  const counts={};state.shipments.forEach(s=>counts[s.status]=(counts[s.status]||0)+1);const pulse=$('operationsPulse');pulse.replaceChildren();const total=Math.max(1,state.shipments.length);Object.entries(counts).forEach(([s,n])=>{const wrap=document.createElement('div'),sp=document.createElement('span'),b=document.createElement('b'),i=document.createElement('i'),em=document.createElement('em');sp.textContent=s;b.textContent=n;em.style.width=(n/total*100)+'%';i.append(em);wrap.append(sp,b,i);pulse.append(wrap)});if(!state.shipments.length){const p=document.createElement('p');p.textContent='No shipment activity yet.';pulse.append(p)}
  const recent=$('recentActivity');recent.replaceChildren();state.shipments.slice(0,5).forEach(s=>{const div=document.createElement('div');div.className='activity';const dot=document.createElement('i'),body=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p'),sm=document.createElement('small'),t=tag(s.status,statusClass(s.status));b.textContent=s.reference+' · '+s.goods_description;p.textContent=(s.origin||'—')+' → '+(s.destination||'—');sm.textContent='Updated '+date(s.updated_at||s.created_at);body.append(b,p,sm);div.append(dot,body,t);recent.append(div)});if(!state.shipments.length){const p=document.createElement('p');p.textContent='New shipment updates will appear here.';recent.append(p)}
 }
+function renderDocuments(){
+ const body=$('documentRows');if(!body)return;body.replaceChildren();
+ if(!state.documents.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='No customer documents uploaded yet.';tr.append(td);body.append(tr);return}
+ state.documents.forEach(d=>{const tr=document.createElement('tr'),customer=d.profiles?.company_name||d.profiles?.full_name||'Customer',shipment=d.shipments?.reference||'Not linked',type=(d.document_type||'Document').toLowerCase();tr.dataset.search=[d.file_name,customer,shipment,type].join(' ').toLowerCase();tr.dataset.type=type;
+ cell(tr,d.file_name,true,type);cell(tr,customer,false,d.profiles?.full_name||'');cell(tr,shipment,false,d.shipments?.goods_description||'');cell(tr,date(d.created_at));
+ const status=document.createElement('td');status.append(tag(d.ai_status||'Not started',d.ai_status==='Reviewed'?'done':'waiting'));tr.append(status);
+ const action=document.createElement('td'),open=button('Open file',async()=>{try{const {data,error}=await db.storage.from('habsan-private-documents').createSignedUrl(d.storage_path,60);if(error)throw error;window.open(data.signedUrl,'_blank','noopener')}catch(e){toast(e.message||'Could not open document')}});action.append(open);tr.append(action);body.append(tr)});
+}
+function filterDocuments(){const q=$('docSearch')?.value.toLowerCase()||'',f=$('docTypeFilter')?.value||'all';document.querySelectorAll('#documentRows tr').forEach(r=>{const t=(r.dataset.type||'').toLowerCase();r.hidden=!(String(r.dataset.search||'').includes(q)&&(f==='all'||(f==='invoice'?t.includes('invoice'):f==='packing'?t.includes('packing'):f==='bill'?t.includes('bill')||t.includes('lading'):!t.includes('invoice')&&!t.includes('packing')&&!t.includes('bill')&&!t.includes('lading'))))})}
+$('docSearch')?.addEventListener('input',filterDocuments);$('docTypeFilter')?.addEventListener('change',filterDocuments);
 async function load(){
  const profiles=await db.from('profiles').select('id,full_name,company_name,role,created_at').eq('role','customer').order('created_at',{ascending:false});
  if(profiles.error)throw new Error('Could not load customer accounts: '+profiles.error.message);
  state.customers=profiles.data||[];
  populateCustomerSelects();
- const [shipments,enquiries,quotes]=await Promise.all([
+ const [shipments,enquiries,quotes,documents]=await Promise.all([
  db.from('shipments').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false}),
  db.from('enquiries').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false}),
  db.from('quotations').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false})
  ]);
  if(shipments.error)toast('Shipment records: '+shipments.error.message);
  if(enquiries.error)toast('Enquiries: '+enquiries.error.message);
- if(quotes.error)toast('Quotations: '+quotes.error.message);
+ if(quotes.error)toast('Quotations: '+quotes.error.message);\n if(documents.error)toast('Customer documents: '+documents.error.message);
  state.shipments=shipments.data||[];state.enquiries=enquiries.data||[];state.quotes=quotes.data||[];
  populateCustomerSelects();render();
 }
-const tabs=[...document.querySelectorAll('.tab')],nav=[...document.querySelectorAll('nav button[data-tab]')],names={dashboard:'Operations overview',enquiries:'Customer enquiries',shipments:'Shipment management',quotations:'Quotations',customers:'Customers'};
+const tabs=[...document.querySelectorAll('.tab')],nav=[...document.querySelectorAll('nav button[data-tab]')],names={dashboard:'Operations overview',enquiries:'Customer enquiries',shipments:'Shipment management',quotations:'Quotations',customers:'Customers',documents:'Customer documents'};
 const sidebar=$('staffSidebar'),scrim=$('sidebarScrim');function closeSidebar(){sidebar.classList.remove('open');scrim?.classList.remove('open');document.body.classList.remove('sidebar-menu-open')}function toggleSidebar(){const opening=!sidebar.classList.contains('open');sidebar.classList.toggle('open',opening);scrim?.classList.toggle('open',opening);document.body.classList.toggle('sidebar-menu-open',opening)}
 function go(t){tabs.forEach(x=>x.classList.toggle('active',x.id==='tab-'+t));nav.forEach(x=>x.classList.toggle('active',x.dataset.tab===t));$('heading').textContent=names[t]||names.dashboard;closeSidebar();window.scrollTo(0,0)}
 nav.forEach(n=>n.onclick=()=>go(n.dataset.tab));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));$('menu').onclick=toggleSidebar;$('sidebarClose')?.addEventListener('click',closeSidebar);scrim?.addEventListener('click',closeSidebar);
