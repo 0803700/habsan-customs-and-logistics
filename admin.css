@@ -12,3 +12,5 @@
  .sidebar-scrim.open{opacity:1;visibility:visible}
  body.sidebar-menu-open{overflow:hidden}
 }
+
+#documentRows td{vertical-align:middle}#documentRows .view{white-space:nowrap}.hint{color:#788596;font-size:11px;line-height:1.6}
