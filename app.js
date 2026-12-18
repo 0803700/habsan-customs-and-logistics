@@ -1,6 +1,6 @@
 {const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)],wa=t=>'https://wa.me/2347064688314?text='+encodeURIComponent(t),v=i=>$(i).value.trim();
 const views=$$('[data-view]'),drop=$('drop'),nav=$('nav'),menu=$('menu'),base=document.title;
-const shut=()=>{drop.classList.remove('open');$('dropb').setAttribute('aria-expanded',false);nav.classList.remove('show');menu.setAttribute('aria-expanded',false);menu.textContent='Menu'};
+let menuScrollY=0;const unlockPage=()=>{if(document.body.classList.contains('menu-open')){document.body.classList.remove('menu-open');document.body.style.position='';document.body.style.top='';document.body.style.width='';scrollTo(0,menuScrollY)}};const shut=()=>{drop.classList.remove('open');$('dropb').setAttribute('aria-expanded',false);nav.classList.remove('show');menu.setAttribute('aria-expanded',false);menu.textContent='Menu';unlockPage()};
 const go=first=>{let h=location.hash.slice(1)||'home',a=views.find(x=>x.dataset.view===h),t=null;if(!a){t=$(h);a=t?.closest('[data-view]')||views[0]}
 views.forEach(x=>x.hidden=x!==a);const n=a.dataset.view;document.title=n==='home'?base:a.dataset.title+' | Habsan';
 $$('header nav a,aside a').forEach(l=>l.getAttribute('href')==='#'+n?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));shut();
@@ -9,7 +9,7 @@ addEventListener('hashchange',()=>go());go(true);
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute('href')===(location.hash||'#home')){e.preventDefault();go()}if(!e.target.closest('header'))shut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 $('dropb').onclick=()=>$('dropb').setAttribute('aria-expanded',drop.classList.toggle('open'));
-menu.onclick=()=>{const o=nav.classList.toggle('show');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'};
+menu.onclick=()=>{const o=!nav.classList.contains('show');if(o){menuScrollY=window.scrollY;document.body.classList.add('menu-open');document.body.style.position='fixed';document.body.style.top=`-${menuScrollY}px`;document.body.style.width='100%';nav.classList.add('show')}else{nav.classList.remove('show');unlockPage()}menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'};
 // quick quote
 let mode='Sea freight';$$('.modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('quick').addEventListener('submit',e=>{e.preventDefault();$('qsv').value=mode;$('qfrom').value=v('hfrom');$('qto').value=v('hto');location.hash='quote';quote();setTimeout(()=>$('qname').focus({preventScroll:true}),60)});
