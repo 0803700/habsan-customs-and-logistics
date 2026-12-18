@@ -12,7 +12,7 @@ function tag(label,cls='waiting'){const s=document.createElement('span');s.class
 function statusClass(s){return /deliver|closed|accepted/i.test(s)?'done':/transit|progress|review/i.test(s)?'progress-tag':/new|urgent|awaiting/i.test(s)?'urgent':'waiting'}
 function setRows(id,rows,cols){const body=$(id);body.replaceChildren();if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=cols;td.textContent='No records yet.';tr.append(td);body.append(tr)}}
 function populateCustomerSelects(){
- ['sCustomer','qCustomer'].forEach(id=>{const sel=$(id),keep=sel.value;sel.replaceChildren(new Option('Select a customer',''));state.customers.forEach(p=>sel.add(new Option((p.company_name||p.full_name||p.email||'Customer')+' · '+(p.email||''),p.id)));if(keep)sel.value=keep});
+ ['sCustomer','qCustomer'].forEach(id=>{const sel=$(id),keep=sel.value;sel.replaceChildren(new Option('Select a customer',''));state.customers.forEach(p=>sel.add(new Option(p.company_name?(p.company_name+' — '+(p.full_name||'Customer')):(p.full_name||'Customer'),p.id)));if(keep)sel.value=keep});
 }
 function openRecord(type,row){
  state.current={type,id:row.id};$('recordTitle').textContent=row.reference;$('recordDesc').textContent=type==='shipment'?[row.goods_description,row.origin+' → '+row.destination].filter(Boolean).join(' · '):type==='enquiry'?[row.service,row.goods_description,row.origin+' → '+row.destination].filter(Boolean).join(' · '):row.service+' · '+money(row.total_amount);
@@ -33,7 +33,7 @@ function render(){
  const recent=$('recentActivity');recent.replaceChildren();state.shipments.slice(0,5).forEach(s=>{const div=document.createElement('div');div.className='activity';const dot=document.createElement('i'),body=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p'),sm=document.createElement('small'),t=tag(s.status,statusClass(s.status));b.textContent=s.reference+' · '+s.goods_description;p.textContent=(s.origin||'—')+' → '+(s.destination||'—');sm.textContent='Updated '+date(s.updated_at||s.created_at);body.append(b,p,sm);div.append(dot,body,t);recent.append(div)});if(!state.shipments.length){const p=document.createElement('p');p.textContent='New shipment updates will appear here.';recent.append(p)}
 }
 async function load(){
- const profiles=await db.from('profiles').select('id,full_name,company_name,phone,role,created_at').eq('role','customer').order('created_at',{ascending:false});
+ const profiles=await db.from('profiles').select('id,full_name,company_name,role,created_at').eq('role','customer').order('created_at',{ascending:false});
  if(profiles.error)throw new Error('Could not load customer accounts: '+profiles.error.message);
  state.customers=profiles.data||[];
  populateCustomerSelects();
