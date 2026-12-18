@@ -1,4 +1,4 @@
-{const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)],wa=t=>'https://wa.me/2348037001981?text='+encodeURIComponent(t),v=i=>$(i).value.trim();
+{const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)],wa=t=>'https://wa.me/2347064688314?text='+encodeURIComponent(t),v=i=>$(i).value.trim();
 const views=$$('[data-view]'),drop=$('drop'),nav=$('nav'),menu=$('menu'),base=document.title;
 const shut=()=>{drop.classList.remove('open');$('dropb').setAttribute('aria-expanded',false);nav.classList.remove('show');menu.setAttribute('aria-expanded',false);menu.textContent='Menu'};
 const go=first=>{let h=location.hash.slice(1)||'home',a=views.find(x=>x.dataset.view===h),t=null;if(!a){t=$(h);a=t?.closest('[data-view]')||views[0]}
