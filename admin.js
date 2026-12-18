@@ -50,13 +50,15 @@ async function load(){
  const [shipments,enquiries,quotes,documents]=await Promise.all([
  db.from('shipments').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false}),
  db.from('enquiries').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false}),
- db.from('quotations').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false})
+ db.from('quotations').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false}),
+ db.from('customer_documents').select('*,profiles(full_name,company_name),shipments(reference,goods_description)').order('created_at',{ascending:false})
  ]);
  if(shipments.error)toast('Shipment records: '+shipments.error.message);
  if(enquiries.error)toast('Enquiries: '+enquiries.error.message);
- if(quotes.error)toast('Quotations: '+quotes.error.message);\n if(documents.error)toast('Customer documents: '+documents.error.message);
- state.shipments=shipments.data||[];state.enquiries=enquiries.data||[];state.quotes=quotes.data||[];
- populateCustomerSelects();render();
+ if(quotes.error)toast('Quotations: '+quotes.error.message);
+ if(documents.error)toast('Customer documents: '+documents.error.message);
+ state.shipments=shipments.data||[];state.enquiries=enquiries.data||[];state.quotes=quotes.data||[];state.documents=documents.data||[];
+ populateCustomerSelects();render();renderDocuments();
 }
 const tabs=[...document.querySelectorAll('.tab')],nav=[...document.querySelectorAll('nav button[data-tab]')],names={dashboard:'Operations overview',enquiries:'Customer enquiries',shipments:'Shipment management',quotations:'Quotations',customers:'Customers',documents:'Customer documents'};
 const sidebar=$('staffSidebar'),scrim=$('sidebarScrim');function closeSidebar(){sidebar.classList.remove('open');scrim?.classList.remove('open');document.body.classList.remove('sidebar-menu-open')}function toggleSidebar(){const opening=!sidebar.classList.contains('open');sidebar.classList.toggle('open',opening);scrim?.classList.toggle('open',opening);document.body.classList.toggle('sidebar-menu-open',opening)}
