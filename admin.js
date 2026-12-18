@@ -33,14 +33,19 @@ function render(){
  const recent=$('recentActivity');recent.replaceChildren();state.shipments.slice(0,5).forEach(s=>{const div=document.createElement('div');div.className='activity';const dot=document.createElement('i'),body=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p'),sm=document.createElement('small'),t=tag(s.status,statusClass(s.status));b.textContent=s.reference+' · '+s.goods_description;p.textContent=(s.origin||'—')+' → '+(s.destination||'—');sm.textContent='Updated '+date(s.updated_at||s.created_at);body.append(b,p,sm);div.append(dot,body,t);recent.append(div)});if(!state.shipments.length){const p=document.createElement('p');p.textContent='New shipment updates will appear here.';recent.append(p)}
 }
 async function load(){
- const [profiles,shipments,enquiries,quotes]=await Promise.all([
- db.from('profiles').select('id,full_name,company_name,phone,role').order('created_at',{ascending:false}),
+ const profiles=await db.from('profiles').select('id,full_name,company_name,phone,role,created_at').eq('role','customer').order('created_at',{ascending:false});
+ if(profiles.error)throw new Error('Could not load customer accounts: '+profiles.error.message);
+ state.customers=profiles.data||[];
+ populateCustomerSelects();
+ const [shipments,enquiries,quotes]=await Promise.all([
  db.from('shipments').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false}),
  db.from('enquiries').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false}),
  db.from('quotations').select('*,profiles(full_name,company_name)').order('created_at',{ascending:false})
  ]);
- for(const r of [profiles,shipments,enquiries,quotes])if(r.error)throw r.error;
- state.customers=profiles.data||[];state.shipments=shipments.data||[];state.enquiries=enquiries.data||[];state.quotes=quotes.data||[];
+ if(shipments.error)toast('Shipment records: '+shipments.error.message);
+ if(enquiries.error)toast('Enquiries: '+enquiries.error.message);
+ if(quotes.error)toast('Quotations: '+quotes.error.message);
+ state.shipments=shipments.data||[];state.enquiries=enquiries.data||[];state.quotes=quotes.data||[];
  populateCustomerSelects();render();
 }
 const tabs=[...document.querySelectorAll('.tab')],nav=[...document.querySelectorAll('nav button[data-tab]')],names={dashboard:'Operations overview',enquiries:'Customer enquiries',shipments:'Shipment management',quotations:'Quotations',customers:'Customers'};
