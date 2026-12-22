@@ -133,3 +133,22 @@ footer{background:#081a33;color:#c3cedb}footer .g{display:grid;grid-template-col
  .ship-scene{bottom:142px;height:190px}
  .moving-ship{bottom:6px}
 }
+
+
+/* Photographic maritime hero: replace the illustrative SVG vessel */
+.hero{
+ background-color:#071b34;
+ background-image:
+ linear-gradient(90deg,rgba(5,20,42,.88) 0%,rgba(5,20,42,.58) 34%,rgba(5,20,42,.08) 72%),
+ url("https://images.unsplash.com/photo-1751779057940-43cc385452f7?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2400");
+ background-position:center 52%;
+ background-size:cover;
+}
+.ship-scene{display:none!important}
+.hero::after{height:clamp(54px,7vw,84px);opacity:.58}
+.hero .in{padding-bottom:clamp(175px,19vw,230px)}
+@media(max-width:700px){
+ .hero{background-position:58% center}
+ .hero::before{background:linear-gradient(90deg,rgba(5,20,42,.76),rgba(5,20,42,.26))}
+ .hero .in{padding-bottom:210px}
+}
