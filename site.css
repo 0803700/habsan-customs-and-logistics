@@ -124,3 +124,12 @@ footer{background:#081a33;color:#c3cedb}footer .g{display:grid;grid-template-col
  .hero::after{height:84px}
 }
 @media(prefers-reduced-motion:reduce){.moving-ship{left:calc(50% - 340px)}}
+
+
+/* Keep the animated vessel fully inside the visible hero, above the enquiry panel */
+.ship-scene{bottom:150px;height:250px;z-index:4}
+.moving-ship{bottom:8px}
+@media(max-width:700px){
+ .ship-scene{bottom:142px;height:190px}
+ .moving-ship{bottom:6px}
+}
