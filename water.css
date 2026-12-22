@@ -32,3 +32,11 @@ main:has([data-view=quote]:not([hidden]))+.sea{background:var(--w)}
 @media(max-width:700px){.swell{height:40px}.sea{height:150px}.sea .swell{height:80px}.boat{width:170px;bottom:42px;animation-duration:26s;animation-delay:-9s}}
 .calm .swell svg,.calm .boat,.calm .boat svg{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.boat{transform:translateX(12vw)}.still{display:none}}
+
+
+/* Correct canvas stacking: the WebGL water must sit above the hero photo,
+   while the headline and buttons remain above the water. */
+.hero>canvas{z-index:1!important;pointer-events:none}
+.band>canvas{z-index:0!important;pointer-events:none}
+.hero::before{z-index:0}
+.hero .in{position:relative;z-index:2}
