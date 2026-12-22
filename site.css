@@ -191,3 +191,8 @@ footer{background:#081a33;color:#c3cedb}footer .g{display:grid;grid-template-col
 @media(max-width:700px){
  .hero .in::after{left:52%;top:72px;width:30px;height:20px}
 }
+
+
+/* Services chevron stays completely hidden until its menu is opened */
+nav button::after{opacity:0;visibility:hidden;transition:opacity .18s ease,transform .22s ease}
+#drop.open>button::after{opacity:1;visibility:visible}
