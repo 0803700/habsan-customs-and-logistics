@@ -109,3 +109,18 @@ footer{background:#081a33;color:#c3cedb}footer .g{display:grid;grid-template-col
 @keyframes ship-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 @media(max-width:700px){.ship-scene{height:185px;bottom:55px}.moving-ship{bottom:7px;width:500px}}
 @media(prefers-reduced-motion:reduce){.ocean-surface:before,.ocean-surface:after,.ocean-glint{animation:none!important}.moving-ship{animation:none!important}}
+
+
+/* Make the cargo vessel the hero, not a tiny detail in the waves */
+.ship-scene{z-index:4;bottom:24px;height:285px;overflow:visible}
+.moving-ship{width:clamp(620px,76vw,1020px);bottom:12px;opacity:1;filter:drop-shadow(0 15px 12px #031326cc) drop-shadow(0 0 3px #d9e9f2aa);animation:ship-cross 34s linear infinite,ship-bob 3.8s ease-in-out infinite}
+.ship-art{filter:contrast(1.12) saturate(1.12)}
+.ocean-surface{inset:42% -4% -12%}
+.ocean-glint{inset:48% -20% 0}
+@media(max-width:700px){
+ .ship-scene{height:220px;bottom:24px;overflow:hidden}
+ .moving-ship{width:680px;max-width:none;bottom:12px;animation-duration:29s,3.8s}
+ .hero .in{padding-bottom:clamp(245px,58vw,285px)}
+ .hero::after{height:84px}
+}
+@media(prefers-reduced-motion:reduce){.moving-ship{left:calc(50% - 340px)}}
