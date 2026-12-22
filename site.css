@@ -152,3 +152,21 @@ footer{background:#081a33;color:#c3cedb}footer .g{display:grid;grid-template-col
  .hero::before{background:linear-gradient(90deg,rgba(5,20,42,.76),rgba(5,20,42,.26))}
  .hero .in{padding-bottom:210px}
 }
+
+
+/* Slightly reduce the vessel in the hero while retaining a full-bleed harbour backdrop */
+.hero{
+ background-image:
+ linear-gradient(90deg,rgba(5,20,42,.88) 0%,rgba(5,20,42,.58) 34%,rgba(5,20,42,.08) 72%),
+ url("https://images.unsplash.com/photo-1751779057940-43cc385452f7?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2400"),
+ url("https://images.unsplash.com/photo-1751779057940-43cc385452f7?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2400");
+ background-size:cover, 92% auto, cover;
+ background-position:center 52%, right 52%, center 52%;
+ background-repeat:no-repeat;
+}
+@media(max-width:700px){
+ .hero{
+  background-size:cover, 94% auto, cover;
+  background-position:center, right 52%, center;
+ }
+}
