@@ -217,3 +217,22 @@ nav button::after{opacity:0;visibility:hidden;transition:opacity .18s ease,trans
 /* Remove misplaced flag overlay; do not render a floating flag over the hero */
 .nigeria-flag-overlay{display:none!important}
 .hero .in::after{content:none!important;display:none!important}
+
+
+/* Restore the visible ship scene: remove the experimental photo layers that obscured it */
+.hero{
+ background-color:#071b34;
+ background-image:
+ linear-gradient(90deg,rgba(5,20,42,.72) 0%,rgba(5,20,42,.35) 38%,rgba(5,20,42,.04) 78%),
+ url("img/hero.jpg");
+ background-position:center 48%;
+ background-size:cover;
+ background-repeat:no-repeat;
+}
+.ship-scene{display:block!important;opacity:1!important;z-index:2!important;bottom:28px!important;height:245px!important}
+.moving-ship{display:block!important;opacity:1!important;visibility:visible!important;width:clamp(430px,58vw,760px)!important;left:-42%!important;bottom:0!important;animation:ship-cross 30s linear infinite,ship-bob 3.8s ease-in-out infinite!important}
+@media(max-width:700px){
+ .hero{background-position:58% center}
+ .ship-scene{height:185px!important;bottom:30px!important}
+ .moving-ship{width:500px!important;left:-48%!important}
+}
