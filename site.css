@@ -236,3 +236,22 @@ nav button::after{opacity:0;visibility:hidden;transition:opacity .18s ease,trans
  .ship-scene{height:185px!important;bottom:30px!important}
  .moving-ship{width:500px!important;left:-48%!important}
 }
+
+
+/* Reliable hero recovery: show the photographic Habsan vessel as the hero background */
+.hero{
+ min-height:520px;
+ background-color:#071b34!important;
+ background-image:
+ linear-gradient(90deg,rgba(5,20,42,.78) 0%,rgba(5,20,42,.48) 36%,rgba(5,20,42,.08) 76%),
+ url("https://images.unsplash.com/photo-1751779057940-43cc385452f7?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2400")!important;
+ background-size:cover!important;
+ background-position:center 52%!important;
+ background-repeat:no-repeat!important;
+}
+.ship-scene{display:none!important}
+.hero .in{padding-bottom:clamp(175px,19vw,230px)}
+@media(max-width:700px){
+ .hero{min-height:480px;background-position:58% center!important}
+ .hero .in{padding-bottom:210px}
+}
