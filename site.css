@@ -17,7 +17,7 @@ label{font-weight:600;font-size:15px;display:grid;gap:6px;align-content:start}in
 .util{background:var(--n);color:#e4eaf1;font-size:14.5px}.util .in{display:flex;gap:6px 28px;justify-content:space-between;flex-wrap:wrap;padding-block:8px}.util a{color:#fff;font-weight:600;text-decoration:none}.util span+span{margin-left:22px}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--l)}header>.in{display:flex;align-items:center;gap:30px;min-height:82px;position:relative}.logo img{width:184px;height:auto}
 nav{display:flex;gap:4px;margin-left:auto}nav>a,nav>div>button{display:flex;align-items:center;gap:8px;padding:12px 13px;min-height:46px;font-weight:550;text-decoration:none;background:none;border:0;border-bottom:3px solid transparent}nav>a:hover,nav button:hover,nav [aria-current]{border-color:var(--g)!important}
-nav button::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+nav button::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(-45deg);transition:transform .22s ease}#drop.open>button::after{transform:translateY(-2px) rotate(45deg)}
 .drop{position:absolute;left:max(4vw,20px);right:max(4vw,20px);top:100%;background:#fff;border-top:4px solid var(--g);box-shadow:0 24px 50px #0c244433;padding:26px;display:none;grid-template-columns:repeat(3,1fr);gap:4px 26px}.open>.drop{display:grid}.drop a{display:block;text-decoration:none;padding:13px 14px;border-radius:3px}.drop a:hover{background:var(--w)}.drop b{display:block;font-weight:650}.drop span{font-size:14.5px;color:var(--s);line-height:1.45;display:block}
 #menu{display:none}
 @media(max-width:1080px){.util .of{display:none}#menu{display:block;margin-left:auto;background:none;border:2px solid var(--n);border-radius:3px;min-height:46px;padding:6px 18px;font-weight:600}header>.in>.b{display:none}header>.in{min-height:72px}.logo img{width:160px}
@@ -58,3 +58,12 @@ footer{background:#081a33;color:#c3cedb}footer .g{display:grid;grid-template-col
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 @media(max-width:1080px){body.menu-open{overflow:hidden;overscroll-behavior:none;touch-action:none}nav.show{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}
+
+
+/* Subtle motion: a living sea beneath the hero */
+.hero{isolation:isolate;background-size:cover;animation:hero-drift 28s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;z-index:1;left:-8%;right:-8%;bottom:-2px;height:clamp(68px,9vw,112px);pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%230c2444' fill-opacity='.82' d='M0 62 C120 22 240 102 360 62 S600 22 720 62 960 102 1080 62 1320 22 1440 62 V160 H0Z'/%3E%3Cpath fill='%23163a68' fill-opacity='.72' d='M0 88 C150 48 250 128 400 88 S650 48 800 88 1050 128 1200 88 1350 48 1440 72 V160 H0Z'/%3E%3Cpath fill='%23c99a35' fill-opacity='.25' d='M0 112 C160 82 280 142 440 112 S720 82 880 112 1160 142 1320 112 1400 98 1440 104 V160 H0Z'/%3E%3C/svg%3E");background-size:100% 100%;background-repeat:repeat-x;animation:wave-drift 13s linear infinite}
+.hero .in{z-index:2}
+@keyframes wave-drift{from{background-position:0 0}to{background-position:1440px 0}}
+@keyframes hero-drift{from{background-position:48% 0}to{background-position:54% 0}}
+@media(prefers-reduced-motion:reduce){.hero,.hero::after{animation:none!important}nav button::after{transition:none}}
