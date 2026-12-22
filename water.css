@@ -1,0 +1,34 @@
+/* Moving water: home banner, port banner, page headers and the sea above the footer.
+   Load after site.css. Works with water.js and water-assets.js. */
+.hero{position:relative;isolation:isolate;overflow:hidden;animation:none!important;background:#12304f url(img/hero.jpg) 38% 90%/cover no-repeat!important}
+.hero::after,.ship-scene{display:none!important}
+.hero>canvas,.band>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1s}
+.hero>canvas.on,.band>canvas.on{opacity:1}
+.hero::before{z-index:0;background:linear-gradient(90deg,#0a1f3cb8,#0a1f3c85 36%,#0a1f3c1f 60%,#0a1f3c00 72%)!important}
+.hero .in{position:relative;z-index:2}
+.hero h1,.hero p{text-shadow:0 1px 18px #0a1f3c99}
+.hero .acts .b.o{background:#0a1f3c80;border-color:#fff}.hero .acts .b.o:hover{background:#fff;color:var(--n)}
+@media(max-width:700px){.hero{background-position:27% 90%!important}.hero::before{background:linear-gradient(#0a1f3cb8,#0a1f3c94 55%,#0a1f3c26)!important}}
+.still{position:absolute;z-index:3;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#0a1f3c99;color:#fff;display:grid;place-items:center;padding:0}
+.still:hover{background:#0a1f3c}.still svg{width:18px;height:18px;fill:currentColor}.still .pl,.calm .still .pa{display:none}.calm .still .pl{display:block}
+.band{isolation:isolate;overflow:hidden;background-position:50% 100%}
+.band::before{z-index:0;background:linear-gradient(90deg,#0c2444eb,#0c2444c2 45%,#0c244452)}
+.band>canvas{z-index:0}.band .in{z-index:1}
+@media(max-width:700px){.band{background-position:30% 100%}.band::before{background:#0c2444bf}}
+
+/* layered swells, each one two identical halves sliding left */
+.swell{position:absolute;left:0;right:0;bottom:-1px;height:58px;overflow:hidden;pointer-events:none}
+.swell svg{position:absolute;left:0;bottom:0;width:200%;min-width:2400px;height:100%;display:block;animation:swell 16s linear infinite}
+.swell svg:nth-of-type(2){animation-duration:11s;animation-direction:reverse}.swell svg:nth-of-type(3){animation-duration:7.5s}
+@keyframes swell{to{transform:translateX(-50%)}}
+.ph{overflow:hidden}.ph .in{padding-bottom:clamp(84px,9vw,118px)}
+.sea{position:relative;height:190px;overflow:hidden;background:var(--n)}
+main:has([data-view=quote]:not([hidden]))+.sea{background:var(--w)}
+.sea .swell{height:104px}
+.boat{position:absolute;left:0;bottom:54px;width:230px;animation:sail 46s linear infinite;animation-delay:-14s}
+.boat svg{display:block;width:100%;transform-origin:50% 90%;animation:rock 4.6s ease-in-out infinite}
+@keyframes sail{from{transform:translateX(-240px)}to{transform:translateX(100vw)}}
+@keyframes rock{0%,100%{transform:translateY(-2px) rotate(-1.3deg)}50%{transform:translateY(6px) rotate(1.5deg)}}
+@media(max-width:700px){.swell{height:40px}.sea{height:150px}.sea .swell{height:80px}.boat{width:170px;bottom:42px;animation-duration:26s;animation-delay:-9s}}
+.calm .swell svg,.calm .boat,.calm .boat svg{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.boat{transform:translateX(12vw)}.still{display:none}}
