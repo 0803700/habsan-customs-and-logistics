@@ -212,3 +212,8 @@ nav button::after{opacity:0;visibility:hidden;transition:opacity .18s ease,trans
 @media(max-width:700px){
  .nigeria-flag-overlay{left:54%;top:17%;width:27px;height:18px}
 }
+
+
+/* Remove misplaced flag overlay; do not render a floating flag over the hero */
+.nigeria-flag-overlay{display:none!important}
+.hero .in::after{content:none!important;display:none!important}
