@@ -67,3 +67,13 @@ footer{background:#081a33;color:#c3cedb}footer .g{display:grid;grid-template-col
 @keyframes wave-drift{from{background-position:0 0}to{background-position:1440px 0}}
 @keyframes hero-drift{from{background-position:48% 0}to{background-position:54% 0}}
 @media(prefers-reduced-motion:reduce){.hero,.hero::after{animation:none!important}nav button::after{transition:none}}
+
+/* Habsan signature scene: a cargo vessel crossing the hero */
+.ship-scene{position:absolute;z-index:1;left:0;right:0;bottom:76px;height:170px;overflow:hidden;pointer-events:none;opacity:.96}
+.moving-ship{position:absolute;width:clamp(330px,48vw,620px);height:auto;left:-650px;bottom:0;filter:drop-shadow(0 13px 10px #06172c66);animation:ship-cross 34s linear infinite}
+.ship-art{transform-origin:center;animation:ship-rock 5s ease-in-out infinite}
+@keyframes ship-cross{0%{left:-650px}100%{left:calc(100% + 650px)}}
+@keyframes ship-rock{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(3px) rotate(.35deg)}}
+.hero .in>h1,.hero .in>p,.hero .in>.acts{position:relative;z-index:2}
+@media(max-width:700px){.ship-scene{bottom:70px;height:120px}.moving-ship{width:370px;left:-390px;animation-duration:29s}.hero .in{padding-bottom:clamp(170px,32vw,210px)}}
+@media(prefers-reduced-motion:reduce){.moving-ship,.ship-art{animation:none!important;left:calc(50% - 185px)}}
