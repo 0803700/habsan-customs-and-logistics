@@ -266,3 +266,20 @@ nav button::after{opacity:0;visibility:hidden;transition:opacity .18s ease,trans
 @media(max-width:700px){
  .hero{min-height:540px!important;background-position:62% 68%!important}
 }
+
+
+/* Final clean reset: use the site's own hero asset; remove all external photo overrides */
+.hero{
+ min-height:560px!important;
+ background-color:#071b34!important;
+ background-image:linear-gradient(90deg,rgba(5,20,42,.76) 0%,rgba(5,20,42,.42) 42%,rgba(5,20,42,.05) 78%),url("img/hero.jpg")!important;
+ background-size:cover!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+}
+.ship-scene{display:none!important}
+.hero .in{padding-bottom:clamp(175px,19vw,230px)}
+@media(max-width:700px){
+ .hero{min-height:500px!important;background-position:58% center!important}
+ .hero .in{padding-bottom:210px}
+}
